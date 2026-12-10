@@ -5,22 +5,27 @@ import YouTube from '../YouTube.astro';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 const h = site.hero;
+// No reel yet: hide its frame and any button that points at it.
+const hasReel = !!h.showreel.youtubeId;
+const showPrimary = hasReel || h.primaryButton.href !== '#reel';
 ---
-<section id="top" class="container hero">
+<section id="top" class:list={['container', 'hero', { 'no-reel': !hasReel }]}>
   <div class="copy">
     <div class="eyebrow">// {h.eyebrow}</div>
     <h1>{h.headline}</h1>
     <p class="intro">{h.intro}</p>
     <div class="actions">
-      <a href={url(h.primaryButton.href)} class="btn btn-primary cut"><Icon name="play-outline" size={16} />{h.primaryButton.label}</a>
-      <a href={url(h.secondaryButton.href)} class="btn cut">{h.secondaryButton.label}</a>
+      {showPrimary && <a href={url(h.primaryButton.href)} class="btn btn-primary cut">{hasReel && <Icon name="play-outline" size={16} />}{h.primaryButton.label}</a>}
+      <a href={url(h.secondaryButton.href)} class:list={['btn', 'cut', { 'btn-primary': !showPrimary }]}>{h.secondaryButton.label}</a>
     </div>
   </div>
-  <div id="reel" class="reel">
-    <HudFrame>
-      <YouTube id={h.showreel.youtubeId} title={h.showreel.title} thumbnail={h.showreel.thumbnail} badge={h.showreel.badge} />
-    </HudFrame>
-  </div>
+  {hasReel && (
+    <div id="reel" class="reel">
+      <HudFrame>
+        <YouTube id={h.showreel.youtubeId} title={h.showreel.title} thumbnail={h.showreel.thumbnail} badge={h.showreel.badge} />
+      </HudFrame>
+    </div>
+  )}
 </section>
 
 <style>
@@ -30,5 +35,7 @@ const h = site.hero;
   .intro { font-size: 19px; color: var(--muted); max-width: 520px; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px; }
   .reel { flex: 1 1 520px; min-width: 0; scroll-margin-top: 24px; }
+  .no-reel .copy { max-width: 880px; }
+  .no-reel .intro { max-width: 640px; }
   @media (max-width: 640px) { .hero { padding-block: 48px; gap: 40px; } }
 </style>

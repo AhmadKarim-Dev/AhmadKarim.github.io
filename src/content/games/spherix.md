@@ -1,7 +1,7 @@
 ---
 title: Spherix
 studio: wicked
-role: Senior Unreal Engine Developer
+role: Gameplay Programmer
 genre: Multiplayer
 years: '2023'
 status: canceled

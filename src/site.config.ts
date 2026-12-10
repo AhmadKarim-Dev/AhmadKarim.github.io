@@ -63,7 +63,8 @@ export const site = {
     primaryButton: { label: 'Watch showreel', href: '#reel' },
     secondaryButton: { label: 'Read articles', href: '/articles/' },
     showreel: {
-      /** The YouTube video ID (the part after watch?v=). Empty = placeholder frame. */
+      /** The YouTube video ID (the part after watch?v=).
+       *  Empty = the reel frame and the "Watch showreel" button are hidden and the intro uses the full width. */
       youtubeId: '',
       title: 'Showreel',
       badge: 'REEL',
@@ -129,10 +130,11 @@ export const site = {
       { id: 'hero', enabled: true },
       { id: 'skills', enabled: true },
       { id: 'systems', enabled: true, label: 'SYSTEMS', title: 'Featured systems', numbered: true, limit: 3 },
+      { id: 'studios', enabled: true, label: 'STUDIOS', title: "Studios I've worked with", numbered: true },
       { id: 'games', enabled: true, label: 'GAMES', title: "Games I've worked on", numbered: true, limit: 6 },
       { id: 'articles', enabled: true, label: 'ARTICLES', title: 'Problems solved & research', numbered: true, limit: 5 },
-      { id: 'studios', enabled: true, label: 'STUDIOS', title: "Studios I've worked with", numbered: true },
-      { id: 'cv', enabled: true, label: 'CV', title: 'Résumé', numbered: true },
+      // CV preview section: off. The Resume button in the top bar opens the PDF instead.
+      { id: 'cv', enabled: false, label: 'CV', title: 'Résumé', numbered: true },
       { id: 'contact', enabled: true, label: 'CONTACT', title: "Let's talk", numbered: true },
     ] satisfies HomeSection[],
   },
