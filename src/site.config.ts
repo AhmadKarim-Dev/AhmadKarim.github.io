@@ -85,9 +85,9 @@ export const site = {
   studios: {
     items: [
       // logo: a file in public/studios/ (png/svg/webp). Empty = initials box.
-      { name: 'Kiagu Studios', role: 'Programming Lead', logo: '', url: 'https://www.kiagu.com/' },
-      { name: 'REKT Games', role: 'Senior Gameplay Programmer', logo: '', url: 'https://rektgames.io/' },
-      { name: 'Wicked Studio', role: 'Gameplay Programmer', logo: '', url: '' },
+      { name: 'Kiagu Studios', role: 'Programming Lead', logo: 'Kiagu', url: 'https://www.kiagu.com/' },
+      { name: 'REKT Games', role: 'Senior Gameplay Programmer', logo: 'Rekt', url: 'https://rektgames.io/' },
+      { name: 'Wicked Games AG', role: 'Gameplay Programmer', logo: 'Wicked', url: 'https://store.steampowered.com/search/?developer=Wicked%20Games%20AG' },
     ],
     genresLabel: 'GENRES >',
     genres: ['roguelike', 'battle royale', 'F1 racing', 'anime action RPG'],
@@ -108,7 +108,7 @@ export const site = {
   contact: {
     // url: where clicking goes. value: what is shown. Empty value hides the card.
     discord: { value: '[DISCORD HANDLE]', url: 'https://discord.com/users/ahmad.ak' }, // e.g. https://discord.com/users/ahmad.ak
-    linkedin: { value: '[LINKEDIN NAME]', url: 'linkedin.com/in/ahmad-abdelkarim-0a130817b' }, // e.g. https://www.linkedin.com/in/<you>
+    linkedin: { value: '[LINKEDIN NAME]', url: 'https://www.linkedin.com/in/ahmad-abdelkarim-0a130817b/' }, // e.g. https://www.linkedin.com/in/<you>
     email: { value: 'ahmadak289@gmail.com' },
     phone: { value: '+96171351466' }, // e.g. +961 …
     freelanceLine: 'Also open to freelance work on gameplay systems, multiplayer and UI.',
