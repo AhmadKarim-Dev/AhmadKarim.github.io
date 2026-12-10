@@ -3,32 +3,40 @@ import Base from '../../layouts/Base.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import SystemCard from '../../components/SystemCard.astro';
 import ArticleRow from '../../components/ArticleRow.astro';
-import { getSystems, getArticles } from '../../lib/content';
+import GameCard from '../../components/GameCard.astro';
+import { getSystems, getArticles, getGames } from '../../lib/content';
 import { TAGS, type TagId } from '../../taxonomy';
 
 export async function getStaticPaths() {
-  const [systems, articles] = await Promise.all([getSystems(), getArticles()]);
-  const used = new Set<TagId>([...systems, ...articles].flatMap((e) => e.data.tags));
+  const [systems, articles, games] = await Promise.all([getSystems(), getArticles(), getGames()]);
+  const used = new Set<TagId>([...systems, ...articles, ...games].flatMap((e) => e.data.tags));
   return [...used].map((tag) => ({
     params: { tag },
     props: {
       tag,
       systems: systems.filter((s) => s.data.tags.includes(tag)),
       articles: articles.filter((a) => a.data.tags.includes(tag)),
+      games: games.filter((g) => g.data.tags.includes(tag)),
     },
   }));
 }
 
-const { tag, systems, articles } = Astro.props;
+const { tag, systems, articles, games } = Astro.props;
 const label = TAGS[tag as TagId];
 ---
-<Base title={label} description={`Systems and articles about ${label}.`}>
+<Base title={label} description={`Systems, games and articles about ${label}.`}>
   <section class="container top">
     <SectionHead label="Tag" title={label} as="h1" />
     {systems.length > 0 && (
       <>
         <h2 class="eyebrow sub">// Systems</h2>
         <div class="grid-cards">{systems.map((s) => <SystemCard system={s} />)}</div>
+      </>
+    )}
+    {games.length > 0 && (
+      <>
+        <h2 class="eyebrow sub">// Games</h2>
+        <div class="grid-cards">{games.map((g) => <GameCard game={g} />)}</div>
       </>
     )}
     {articles.length > 0 && (

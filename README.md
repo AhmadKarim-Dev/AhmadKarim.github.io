@@ -87,9 +87,11 @@ npm run preview   # serves dist/ at the address it prints
 | Name, headline, contact, studios, skills, CV paths, section order, feature toggles | `src/site.config.ts` |
 | Tags, article types, source labels | `src/taxonomy.ts` |
 | Systems (one file each) | `src/content/systems/*.md` or `.mdx` |
+| Games (one file each) | `src/content/games/*.md` or `.mdx` |
 | Articles (one file each) | `src/content/articles/*.md` or `.mdx` |
 | CV PDF and page-1 preview | `public/cv/` (names set in `site.config.ts`) |
-| Studio logos, hover loops, images | `public/studios/`, `public/media/` |
+| Studio logos | `public/studios/`, named in `site.config.ts` by file name without extension (`logo: 'Kiagu'` finds `Kiagu.jpg`) |
+| Game covers and screenshots, hover loops, images | `public/games/`, `public/media/` |
 | Colors, fonts, spacing | `src/styles/global.css` (accent colors are in `site.config.ts`) |
 | One-off visual effects | `src/components/custom/` (see the README there) |
 
@@ -128,6 +130,42 @@ draft: false
 
 The page lives at `/systems/my-system/`.
 
+## Add a game
+
+Create `src/content/games/my-game.md`:
+
+```yaml
+---
+title: My Game
+studio: rekt                      # a studio id from site.config.ts; leave out for freelance
+client: true                      # freelance for a client → "Client project"
+role: Senior Gameplay Programmer
+genre: 12-player arena shooter
+years: 2021 – 2024                # optional, free text
+status: early-access              # released | early-access | in-development | canceled | unannounced
+summary: One or two lines for the card.
+platforms: [PC]
+cover: /games/my-game.jpg         # optional; without it the card shows the title on a panel
+trailer: dQw4w9WgXcQ              # optional official YouTube trailer
+screenshots: [/games/my-game-1.jpg, /games/my-game-2.jpg]
+links:
+  - { label: Website, url: 'https://…' }
+  - { label: Steam, url: 'https://store.steampowered.com/app/…' }
+tags: [networking]
+systems: [predicted-movement-modes]  # systems shown in this game
+page: true                        # its own page at /games/my-game/ (needs text below)
+order: 2                          # lower first
+---
+
+## The game
+...
+
+## What I worked on
+- ...
+```
+
+Only show what's already public for studio games: official links, trailers and screenshots, plus your role in your own words.
+
 ## Add an article
 
 Create `src/content/articles/my-article.md`:
@@ -163,6 +201,7 @@ A published system must have `video.youtubeId`; a published article must have a 
 
 All in `features` in `src/site.config.ts`: dot grid, HUD corners, filters, hover previews, contents list, reading time, code copy, Mermaid, series links, RSS, comments (GitHub Discussions through giscus).
 Home sections are listed in `home.sections`: reorder them, rename labels and titles, or set `enabled: false`.
+The **Resume** button in the top bar is `headerButton`: it opens the CV PDF and stays hidden until the file is in `public/cv/`.
 
 ## Publishing
 

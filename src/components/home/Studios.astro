@@ -2,9 +2,11 @@
 import { site, type HomeSection } from '../../site.config';
 import SectionHead from '../SectionHead.astro';
 import { url } from '../../lib/url';
+import { publicAsset } from '../../lib/content';
 interface Props { section: HomeSection; index?: number }
 const { section, index } = Astro.props;
 const st = site.studios;
+const logos = Object.fromEntries(st.items.map((s) => [s.name, publicAsset(s.logo, 'studios')]));
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
 {st.items.length > 0 && (
@@ -15,7 +17,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0
         const Tag = s.url ? 'a' : 'div';
         return (
           <Tag href={s.url ? url(s.url) : undefined} class="studio card cut" target={s.url ? '_blank' : undefined} rel={s.url ? 'noopener' : undefined}>
-            {s.logo ? <img src={url(s.logo)} alt="" class="logo" loading="lazy" /> : <span class="logo initials disp" aria-hidden="true">{initials(s.name)}</span>}
+            {logos[s.name] ? <img src={url(logos[s.name])} alt="" class="logo" loading="lazy" /> : <span class="logo initials disp" aria-hidden="true">{initials(s.name)}</span>}
             <div>
               <div class="disp name">{s.name}</div>
               <div class="role">{s.role}</div>

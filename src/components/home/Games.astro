@@ -1,0 +1,19 @@
+---
+import type { HomeSection } from '../../site.config';
+import { getGames } from '../../lib/content';
+import SectionHead from '../SectionHead.astro';
+import GameCard from '../GameCard.astro';
+import { url } from '../../lib/url';
+interface Props { section: HomeSection; index?: number }
+const { section, index } = Astro.props;
+const all = await getGames();
+const games = section.limit ? all.slice(0, section.limit) : all;
+---
+{games.length > 0 && (
+  <section id="games" class="container section">
+    <SectionHead label={section.label} index={index} title={section.title} moreHref={url('/games/')} moreLabel={all.length > games.length ? `All ${all.length} games` : 'All games'} />
+    <div class="grid-cards">
+      {games.map((g) => <GameCard game={g} />)}
+    </div>
+  </section>
+)}

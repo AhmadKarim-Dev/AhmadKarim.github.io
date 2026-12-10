@@ -1,23 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, type HomeSectionId } from '../site.config';
-import { getFeaturedSystems, getArticles, cvVisible } from '../lib/content';
+import { getFeaturedSystems, getArticles, getGames, cvVisible } from '../lib/content';
 import Hero from '../components/home/Hero.astro';
 import Skills from '../components/home/Skills.astro';
 import Systems from '../components/home/Systems.astro';
+import Games from '../components/home/Games.astro';
 import Articles from '../components/home/Articles.astro';
 import Studios from '../components/home/Studios.astro';
 import Cv from '../components/home/Cv.astro';
 import Contact from '../components/home/Contact.astro';
 
 // Section id → component. Order, labels and on/off come from site.config.ts.
-const components = { hero: Hero, skills: Skills, systems: Systems, articles: Articles, studios: Studios, cv: Cv, contact: Contact };
+const components = { hero: Hero, skills: Skills, systems: Systems, games: Games, articles: Articles, studios: Studios, cv: Cv, contact: Contact };
 
 // Sections with nothing to show are skipped, so the "01 //" numbering never has gaps.
 const hasContent: Record<HomeSectionId, () => Promise<boolean> | boolean> = {
   hero: () => true,
   skills: () => site.skills.items.length > 0,
   systems: async () => (await getFeaturedSystems(1)).length > 0,
+  games: async () => (await getGames()).length > 0,
   articles: async () => (await getArticles()).length > 0,
   studios: () => site.studios.items.length > 0,
   cv: () => cvVisible(),

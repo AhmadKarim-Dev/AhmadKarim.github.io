@@ -1,6 +1,11 @@
 ---
 import { site } from '../site.config';
 import { url } from '../lib/url';
+import { cvVisible } from '../lib/content';
+import Icon from './Icon.astro';
+const btn = site.headerButton;
+const btnHref = btn.href ? url(btn.href) : cvVisible() ? url(site.cv.pdf) : '';
+const btnExternal = !btn.href || /^https?:/.test(btn.href);
 interface Props { active?: string }
 const { active } = Astro.props;
 ---
@@ -15,6 +20,11 @@ const { active } = Astro.props;
         <a href={url(item.href)} aria-current={active === item.label ? 'page' : undefined}>{item.label}</a>
       ))}
     </nav>
+    {btn.label && btnHref && (
+      <a href={btnHref} class="resume btn btn-primary cut" target={btnExternal ? '_blank' : undefined} rel={btnExternal ? 'noopener' : undefined}>
+        <Icon name="doc" size={16} />{btn.label}
+      </a>
+    )}
   </div>
 </header>
 
@@ -24,8 +34,15 @@ const { active } = Astro.props;
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px; --cut: 10px; }
   .name { font-weight: 600; font-size: 18px; letter-spacing: 0.02em; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; margin-left: auto; }
   nav a { padding-block: 10px; }
   nav a[aria-current='page'] { color: var(--accent); }
-  @media (max-width: 640px) { nav { gap: 0 18px; font-size: 14px; } nav a { padding-block: 6px; } }
+  .resume { padding: 8px 16px; min-height: 40px; font-size: 14px; gap: 8px; --cut: 10px; margin-left: 12px; }
+  @media (max-width: 640px) {
+    nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 0 18px; font-size: 14px; }
+    nav a { padding-block: 6px; }
+    .resume { order: 2; margin-left: auto; padding: 8px 12px; }
+    .brand { gap: 10px; }
+    .name { font-size: 16px; }
+  }
 </style>

@@ -5,6 +5,7 @@ import { site } from '../site.config';
 
 export type System = CollectionEntry<'systems'>;
 export type Article = CollectionEntry<'articles'>;
+export type Game = CollectionEntry<'games'>;
 
 const showDrafts = import.meta.env.DEV && site.features.draftsInDev;
 const visible = (e: { data: { draft: boolean } }) => showDrafts || !e.data.draft;
@@ -66,4 +67,48 @@ export function inPublic(p?: string): boolean {
 /** The CV section shows on the live site only once the PDF exists; while developing it always shows (with a reminder). */
 export function cvVisible(): boolean {
   return inPublic(site.cv.pdf) || import.meta.env.DEV;
+}
+
+export async function getGames(): Promise<Game[]> {
+  const all = await getCollection('games', visible);
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+}
+
+/** A game has its own page when it asks for one and game pages are on. */
+export function hasGamePage(g: Game): boolean {
+  return site.features.gamePages && g.data.page;
+}
+
+export function studioOf(id?: string) {
+  return id ? site.studios.items.find((s) => s.id === id) : undefined;
+}
+
+/** "Kiagu Studios", "Client project" or "Freelance". */
+export function gameSource(g: Game): string {
+  const st = studioOf(g.data.studio);
+  if (st) return st.name;
+  return g.data.client ? 'Client project' : 'Freelance';
+}
+
+const IMAGE_EXT = ['.svg', '.png', '.webp', '.jpg', '.jpeg', '.avif', '.gif'];
+/**
+ * Resolves an asset written either as a path ('/studios/kiagu.png', 'https://…')
+ * or as a bare name looked up in a public/ folder ('Kiagu' → '/studios/Kiagu.jpg').
+ */
+export function publicAsset(value: string | undefined, folder: string): string {
+  if (!value) return '';
+  if (value.includes('/') || /^[a-z]+:/i.test(value)) return value;
+  const dir = path.join(process.cwd(), 'public', folder);
+  let files: string[] = [];
+  try { files = fs.readdirSync(dir); } catch { /* folder missing */ }
+  const want = value.toLowerCase();
+  const hit = files.find((f) => {
+    const ext = path.extname(f).toLowerCase();
+    return IMAGE_EXT.includes(ext) && (f.toLowerCase() === want || path.basename(f, path.extname(f)).toLowerCase() === want);
+  });
+  if (!hit) {
+    console.warn(`[site] "${value}" not found in public/${folder}/`);
+    return '';
+  }
+  return `/${folder}/${hit}`;
 }

@@ -43,3 +43,15 @@ export function colorVar(c: string): string {
   if (c === 'highlight') return 'var(--highlight)';
   return c;
 }
+
+/** Game status badge. `color`: 'accent', 'highlight', or any CSS color; `solid: false` = outlined badge. */
+export const STATUS = {
+  released: { label: 'Released', color: '#7CF29A', solid: true },
+  'early-access': { label: 'Early access', color: 'accent', solid: true },
+  'in-development': { label: 'In development', color: '#B9A2FF', solid: true },
+  canceled: { label: 'Canceled', color: '#A3AABB', solid: false },
+  unannounced: { label: 'Unannounced', color: '#A3AABB', solid: false },
+} as const;
+
+export type StatusId = keyof typeof STATUS;
+export const STATUS_IDS = Object.keys(STATUS) as [StatusId, ...StatusId[]];

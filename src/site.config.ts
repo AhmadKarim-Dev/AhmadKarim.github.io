@@ -8,7 +8,7 @@
  * An empty string ('') hides that item.
  */
 
-export type HomeSectionId = 'hero' | 'skills' | 'systems' | 'articles' | 'studios' | 'cv' | 'contact';
+export type HomeSectionId = 'hero' | 'skills' | 'systems' | 'games' | 'articles' | 'studios' | 'cv' | 'contact';
 
 export interface HomeSection {
   id: HomeSectionId;
@@ -20,7 +20,7 @@ export interface HomeSection {
   title?: string;
   /** Show the "01 //" counter before the label. */
   numbered?: boolean;
-  /** Max items for list sections (systems, articles). */
+  /** Max items for list sections (systems, games, articles). */
   limit?: number;
 }
 
@@ -44,11 +44,15 @@ export const site = {
   // ── Top navigation ─────────────────────────────────────────
   nav: [
     { label: 'Systems', href: '/systems/' },
+    { label: 'Games', href: '/games/' },
     { label: 'Articles', href: '/articles/' },
     { label: 'Studios', href: '/#studios' },
-    { label: 'CV', href: '/#cv' },
     { label: 'Contact', href: '/#contact' },
   ],
+
+  /** Button at the right of the top menu. Empty href = open the CV PDF (cv.pdf below) in a new tab;
+   *  it hides itself until the PDF exists. Empty label = no button. */
+  headerButton: { label: 'Resume', href: '' },
 
   // ── Home: hero ─────────────────────────────────────────────
   hero: {
@@ -84,13 +88,15 @@ export const site = {
   // ── Home: studios ──────────────────────────────────────────
   studios: {
     items: [
-      // logo: a file in public/studios/ (png/svg/webp). Empty = initials box.
-      { name: 'Kiagu Studios', role: 'Programming Lead', logo: 'Kiagu', url: 'https://www.kiagu.com/' },
-      { name: 'REKT Games', role: 'Senior Gameplay Programmer', logo: 'Rekt', url: 'https://rektgames.io/' },
-      { name: 'Wicked Games AG', role: 'Gameplay Programmer', logo: 'Wicked', url: 'https://store.steampowered.com/search/?developer=Wicked%20Games%20AG' },
+      // id: what games use in `studio:` (lower case, no spaces). Don't change it once games use it.
+      // logo: a file name in public/studios/ without the extension ('Kiagu' finds Kiagu.jpg / .png / .svg / .webp),
+      //       or a full path like '/media/logo.png'. Empty = initials box.
+      { id: 'kiagu', name: 'Kiagu Studios', role: 'Programming Lead', logo: 'Kiagu', url: 'https://www.kiagu.com/' },
+      { id: 'rekt', name: 'REKT Studios', role: 'Senior Gameplay Programmer', logo: 'Rekt', url: 'https://rektgames.io/' }, // REKT Studios = the company; REKT Games (rektgames.io) = its games
+      { id: 'wicked', name: 'Wicked Games AG', role: 'Gameplay Programmer', logo: 'Wicked', url: 'https://store.steampowered.com/search/?developer=Wicked%20Games%20AG' },
     ],
     genresLabel: 'GENRES >',
-    genres: ['roguelike', 'battle royale', 'F1 racing', 'anime action RPG'],
+    genres: ['roguelike', 'arena shooter', 'F1 racing', 'card game', 'anime action RPG'],
   },
 
   // ── Home: CV ───────────────────────────────────────────────
@@ -107,10 +113,12 @@ export const site = {
   // ── Home: contact ──────────────────────────────────────────
   contact: {
     // url: where clicking goes. value: what is shown. Empty value hides the card.
-    discord: { value: '[DISCORD HANDLE]', url: 'https://discord.com/users/ahmad.ak' }, // e.g. https://discord.com/users/ahmad.ak
-    linkedin: { value: '[LINKEDIN NAME]', url: 'https://www.linkedin.com/in/ahmad-abdelkarim-0a130817b/' }, // e.g. https://www.linkedin.com/in/<you>
+    // Discord profile links need your numeric user ID (Discord: Settings › Advanced › Developer Mode, then right-click yourself › Copy User ID):
+    // https://discord.com/users/<that number>. A username in the link doesn't open.
+    discord: { value: 'ahmad.ak', url: 'https://discord.com/users/705831837469245521' },
+    linkedin: { value: 'Ahmad Abdelkarim', url: 'https://www.linkedin.com/in/ahmad-abdelkarim-0a130817b/' },
     email: { value: 'ahmadak289@gmail.com' },
-    phone: { value: '+96171351466' }, // e.g. +961 …
+    phone: { value: '+961 71 351 466' }, // shown as written; the call link ignores the spaces
     freelanceLine: 'Also open to freelance work on gameplay systems, multiplayer and UI.',
   },
 
@@ -121,6 +129,7 @@ export const site = {
       { id: 'hero', enabled: true },
       { id: 'skills', enabled: true },
       { id: 'systems', enabled: true, label: 'SYSTEMS', title: 'Featured systems', numbered: true, limit: 3 },
+      { id: 'games', enabled: true, label: 'GAMES', title: "Games I've worked on", numbered: true, limit: 6 },
       { id: 'articles', enabled: true, label: 'ARTICLES', title: 'Problems solved & research', numbered: true, limit: 5 },
       { id: 'studios', enabled: true, label: 'STUDIOS', title: "Studios I've worked with", numbered: true },
       { id: 'cv', enabled: true, label: 'CV', title: 'Résumé', numbered: true },
@@ -131,6 +140,7 @@ export const site = {
   // ── Page titles for the list pages ─────────────────────────
   pages: {
     systems: { label: 'SYSTEMS', title: 'Systems', intro: 'Every system has a video breakdown. Filter by area.' },
+    games: { label: 'GAMES', title: "Games I've worked on", intro: 'Studio titles and client projects, from early access to the ones that never made it out.' },
     articles: { label: 'ARTICLES', title: 'Articles', intro: 'Deep dives into problems I solved, research on advanced topics, and tutorials.' },
   },
 
@@ -144,6 +154,8 @@ export const site = {
     filters: true,
     /** Play a system's short `preview` loop when hovering its card. */
     hoverPreviews: true,
+    /** Pages for games marked `page: true`. Off = every game is a card only. */
+    gamePages: true,
     /** "On this page" list on articles. */
     toc: true,
     /** "N min read" on articles. */

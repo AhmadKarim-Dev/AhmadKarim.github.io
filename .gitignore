@@ -13,3 +13,6 @@ npm-debug.log*
 # editors / OS
 .DS_Store
 Thumbs.db
+
+# files Claude sends you (CV drafts etc.)
+Claude outputs/
