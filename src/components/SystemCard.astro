@@ -3,15 +3,16 @@ import type { System } from '../lib/content';
 import { youtubeThumb } from '../lib/content';
 import { TAGS, SOURCE } from '../taxonomy';
 import { site } from '../site.config';
+import { url } from '../lib/url';
 
 interface Props { system: System }
 const { system } = Astro.props;
 const d = system.data;
-const thumb = d.video.thumbnail || (d.video.youtubeId ? youtubeThumb(d.video.youtubeId) : '');
+const thumb = d.video.thumbnail ? url(d.video.thumbnail) : (d.video.youtubeId ? youtubeThumb(d.video.youtubeId) : '');
 const src = SOURCE[d.source];
-const preview = site.features.hoverPreviews && d.preview ? d.preview : '';
+const preview = site.features.hoverPreviews && d.preview ? url(d.preview) : '';
 ---
-<a href={`/systems/${system.id}/`} class="sys card cut" data-filter-item data-tags={d.tags.join(' ')}>
+<a href={url(`/systems/${system.id}/`)} class="sys card cut" data-filter-item data-tags={d.tags.join(' ')}>
   <div class="media">
     {thumb ? <img src={thumb} alt="" loading="lazy" decoding="async" /> : <div class="ph">Preview coming soon</div>}
     {preview && <video class="loop" src={preview} muted loop playsinline preload="none" aria-hidden="true"></video>}

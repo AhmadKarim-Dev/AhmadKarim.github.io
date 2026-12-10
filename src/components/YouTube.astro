@@ -5,6 +5,7 @@
  */
 import Icon from './Icon.astro';
 import { youtubeThumb } from '../lib/content';
+import { url } from '../lib/url';
 
 interface Props {
   id?: string;
@@ -14,7 +15,7 @@ interface Props {
   size?: 'lg' | 'md' | 'sm';
 }
 const { id, title, thumbnail, badge, size = 'lg' } = Astro.props;
-const thumb = thumbnail || (id ? youtubeThumb(id) : '');
+const thumb = thumbnail ? url(thumbnail) : (id ? youtubeThumb(id) : '');
 ---
 <div class:list={['yt', size]} data-yt-id={id || undefined} data-yt-title={title}>
   {thumb ? <img src={thumb} alt="" loading="lazy" decoding="async" /> : <div class="ph mono">Video coming soon</div>}

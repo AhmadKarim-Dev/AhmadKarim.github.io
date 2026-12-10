@@ -1,11 +1,12 @@
 ---
 import { site } from '../site.config';
+import { url } from '../lib/url';
 ---
 <footer class="site-footer">
   <div class="container mono row">
     <span>{site.footer.copyright}</span>
     <span>
-      {site.features.rss && <a href="/rss.xml">RSS</a>}
+      {site.features.rss && <a href={url('/rss.xml')}>RSS</a>}
       {site.features.rss && ' · '}
       {site.footer.tag}
     </span>

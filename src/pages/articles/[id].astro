@@ -9,6 +9,7 @@ import Callout from '../../components/Callout.astro';
 import { getArticles, readingTime, formatDate, youtubeThumb, getCustomComponent, type Article } from '../../lib/content';
 import { TAGS, KINDS, colorVar } from '../../taxonomy';
 import { site } from '../../site.config';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -35,7 +36,7 @@ const kind = KINDS[d.kind];
 const f = site.features;
 const system = d.system ? await getEntry(d.system) : undefined;
 const showSystem = system && (import.meta.env.DEV ? true : !system.data.draft);
-const sysThumb = system ? system.data.video.thumbnail || (system.data.video.youtubeId ? youtubeThumb(system.data.video.youtubeId) : '') : '';
+const sysThumb = system ? (system.data.video.thumbnail ? url(system.data.video.thumbnail) : '') || (system.data.video.youtubeId ? youtubeThumb(system.data.video.youtubeId) : '') : '';
 const hasMermaid = (article.body ?? '').includes('```mermaid');
 const CustomHero = getCustomComponent(d.customHero);
 const meta = [
@@ -47,10 +48,10 @@ const meta = [
 ---
 <Base title={d.title} description={d.description} type="article" active="Articles">
   <div class="container head">
-    <div class="mono crumb"><a href="/articles/">Articles</a> / {kind.label}</div>
+    <div class="mono crumb"><a href={url('/articles/')}>Articles</a> / {kind.label}</div>
     <div class="tags">
       <span class="tag kind" style={`background:${colorVar(kind.color)}`}>{kind.label}</span>
-      {d.tags.map((t) => <a class="tag" href={`/tags/${t}/`}>{TAGS[t]}</a>)}
+      {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>{TAGS[t]}</a>)}
       {d.draft && <span class="tag draft">Draft</span>}
     </div>
     <h1>{d.title}</h1>
@@ -65,7 +66,7 @@ const meta = [
     <article class="body">
       <div class="prose"><Content components={{ Callout }} /></div>
       {showSystem && system && (
-        <a href={`/systems/${system.id}/`} class="sys card cut">
+        <a href={url(`/systems/${system.id}/`)} class="sys card cut">
           <span class="thumb">{sysThumb && <img src={sysThumb} alt="" loading="lazy" />}</span>
           <span class="sys-txt">
             <span class="mono k">See it in action</span>
@@ -79,8 +80,8 @@ const meta = [
 
   {f.seriesNav && (
     <PrevNext
-      prev={prev && { href: `/articles/${prev.id}/`, title: prev.data.title }}
-      next={next && { href: `/articles/${next.id}/`, title: next.data.title }}
+      prev={prev && { href: url(`/articles/${prev.id}/`), title: prev.data.title }}
+      next={next && { href: url(`/articles/${next.id}/`), title: next.data.title }}
       prevLabel="Previous in series"
       nextLabel="Next in series"
     />

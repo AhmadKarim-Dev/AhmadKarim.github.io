@@ -3,13 +3,14 @@ import type { HomeSection } from '../../site.config';
 import { getFeaturedSystems } from '../../lib/content';
 import SectionHead from '../SectionHead.astro';
 import SystemCard from '../SystemCard.astro';
+import { url } from '../../lib/url';
 interface Props { section: HomeSection; index?: number }
 const { section, index } = Astro.props;
 const systems = await getFeaturedSystems(section.limit);
 ---
 {systems.length > 0 && (
   <section id="systems" class="container section">
-    <SectionHead label={section.label} index={index} title={section.title} moreHref="/systems/" moreLabel="All systems" />
+    <SectionHead label={section.label} index={index} title={section.title} moreHref={url('/systems/')} moreLabel="All systems" />
     <div class="grid-cards">
       {systems.map((s) => <SystemCard system={s} />)}
     </div>

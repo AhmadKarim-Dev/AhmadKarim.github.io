@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 <Base title="Not found">
   <section class="container nf">
     <div class="eyebrow">// ERROR 404</div>
     <h1>Respawn point not found.</h1>
     <p class="muted">This page doesn't exist, or it moved.</p>
-    <a href="/" class="btn btn-primary cut">Back to home</a>
+    <a href={url('/')} class="btn btn-primary cut">Back to home</a>
   </section>
 </Base>
 

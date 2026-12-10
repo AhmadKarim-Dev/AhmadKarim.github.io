@@ -3,6 +3,7 @@ import { site } from '../../site.config';
 import HudFrame from '../HudFrame.astro';
 import YouTube from '../YouTube.astro';
 import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
 const h = site.hero;
 ---
 <section id="top" class="container hero">
@@ -11,8 +12,8 @@ const h = site.hero;
     <h1>{h.headline}</h1>
     <p class="intro">{h.intro}</p>
     <div class="actions">
-      <a href={h.primaryButton.href} class="btn btn-primary cut"><Icon name="play-outline" size={16} />{h.primaryButton.label}</a>
-      <a href={h.secondaryButton.href} class="btn cut">{h.secondaryButton.label}</a>
+      <a href={url(h.primaryButton.href)} class="btn btn-primary cut"><Icon name="play-outline" size={16} />{h.primaryButton.label}</a>
+      <a href={url(h.secondaryButton.href)} class="btn cut">{h.secondaryButton.label}</a>
     </div>
   </div>
   <div id="reel" class="reel">

@@ -7,6 +7,7 @@ import PrevNext from '../../components/PrevNext.astro';
 import ProseEnhance from '../../components/ProseEnhance.astro';
 import { getSystems, resolveArticles, youtubeThumb, getCustomComponent, type System } from '../../lib/content';
 import { TAGS, SOURCE } from '../../taxonomy';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const systems = await getSystems();
@@ -29,11 +30,11 @@ const clips = d.clips.filter((c) => c.youtubeId || import.meta.env.DEV);
 ---
 <Base title={d.title} description={d.summary} image={image} active="Systems">
   <div class="container head">
-    <div class="mono crumb"><a href="/systems/">Systems</a> / {d.title}</div>
+    <div class="mono crumb"><a href={url('/systems/')}>Systems</a> / {d.title}</div>
     <div class="title-row">
       <h1>{d.title}</h1>
       <div class="tags">
-        {d.tags.map((t) => <a class="tag" href={`/tags/${t}/`}>{TAGS[t]}</a>)}
+        {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>{TAGS[t]}</a>)}
         <span class:list={['tag', { solid: src.solid }]}>{src.label}</span>
         {d.draft && <span class="tag draft">Draft</span>}
       </div>
@@ -76,15 +77,15 @@ const clips = d.clips.filter((c) => c.youtubeId || import.meta.env.DEV);
       {related.length > 0 && (
         <div class="rel">
           <div class="mono k">Related articles</div>
-          {related.map((a) => <a href={`/articles/${a.id}/`}>{a.data.title} →</a>)}
+          {related.map((a) => <a href={url(`/articles/${a.id}/`)}>{a.data.title} →</a>)}
         </div>
       )}
     </aside>
   </section>
 
   <PrevNext
-    prev={prev && { href: `/systems/${prev.id}/`, title: prev.data.title }}
-    next={next && { href: `/systems/${next.id}/`, title: next.data.title }}
+    prev={prev && { href: url(`/systems/${prev.id}/`), title: prev.data.title }}
+    next={next && { href: url(`/systems/${next.id}/`), title: next.data.title }}
     prevLabel="Previous system"
     nextLabel="Next system"
   />

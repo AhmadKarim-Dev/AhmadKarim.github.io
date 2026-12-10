@@ -2,13 +2,14 @@
 import type { Article } from '../lib/content';
 import { formatDate } from '../lib/content';
 import { TAGS, KINDS, colorVar } from '../taxonomy';
+import { url } from '../lib/url';
 
 interface Props { article: Article }
 const { article } = Astro.props;
 const d = article.data;
 const kind = KINDS[d.kind];
 ---
-<a href={`/articles/${article.id}/`} class="row" data-filter-item data-kind={d.kind} data-tags={d.tags.join(' ')}>
+<a href={url(`/articles/${article.id}/`)} class="row" data-filter-item data-kind={d.kind} data-tags={d.tags.join(' ')}>
   <span class="kind mono" style={`color:${colorVar(kind.color)}`}>{kind.label}</span>
   <span class="title disp">{d.title}{d.draft && <span class="draft mono"> · draft</span>}</span>
   <span class="meta mono">{d.tags.map((t) => TAGS[t]).join(' · ')}{d.date && ` · ${formatDate(d.date)}`}</span>

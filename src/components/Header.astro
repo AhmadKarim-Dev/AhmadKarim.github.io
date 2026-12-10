@@ -1,17 +1,18 @@
 ---
 import { site } from '../site.config';
+import { url } from '../lib/url';
 interface Props { active?: string }
 const { active } = Astro.props;
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${site.name}, home`}>
+    <a href={url('/')} class="brand" aria-label={`${site.name}, home`}>
       <span class="logo disp cut">{site.initials}</span>
       <span class="name disp">{site.name}</span>
     </a>
     <nav aria-label="Main">
       {site.nav.map((item) => (
-        <a href={item.href} aria-current={active === item.label ? 'page' : undefined}>{item.label}</a>
+        <a href={url(item.href)} aria-current={active === item.label ? 'page' : undefined}>{item.label}</a>
       ))}
     </nav>
   </div>

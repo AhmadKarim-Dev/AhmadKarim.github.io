@@ -3,6 +3,8 @@
  * Layout code never holds copy, so you never need to touch components to change text.
  *
  * Values in [BRACKETS] are placeholders: fill them in before you publish.
+ * Links and file paths here are written from the site root ("/systems/", "/cv/x.pdf");
+ * the site's address and sub-folder are set once in astro.config.mjs.
  * An empty string ('') hides that item.
  */
 
@@ -159,7 +161,7 @@ export const site = {
     /** Comments under articles via GitHub Discussions (giscus.app gives you these values). */
     comments: {
       enabled: false,
-      repo: '', // 'AhmadKarim/AhmadKarim.github.io'
+      repo: '', // 'ahmadkarim-dev/AhmadKarim.github.io'
       repoId: '',
       category: '',
       categoryId: '',
@@ -168,7 +170,7 @@ export const site = {
 
   footer: {
     copyright: `© ${new Date().getFullYear()} Ahmad Abdelkarim`,
-    tag: 'BUILD // ahmadkarim.github.io',
+    tag: 'BUILD // ahmadkarim-dev.github.io',
   },
 };
 

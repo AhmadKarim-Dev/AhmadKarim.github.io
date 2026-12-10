@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site, type HomeSection } from '../../site.config';
 import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
 interface Props { section: HomeSection; index?: number }
 const { section, index } = Astro.props;
 const cv = site.cv;
@@ -16,8 +17,8 @@ const prefix = index ? `${String(index).padStart(2, '0')} // ` : '// ';
 {show && (
   <section id="cv" class="container section">
     <div class="panel card cut">
-      <a href={hasPdf ? cv.pdf : undefined} class="preview" target="_blank" rel="noopener" aria-label={`${cv.viewLabel} (PDF)`}>
-        {hasPreview ? <img src={cv.preview} alt="First page of the CV" loading="lazy" /> : <span class="ph"><Icon name="doc" size={40} /><span class="mono">CV preview</span></span>}
+      <a href={hasPdf ? url(cv.pdf) : undefined} class="preview" target="_blank" rel="noopener" aria-label={`${cv.viewLabel} (PDF)`}>
+        {hasPreview ? <img src={url(cv.preview)} alt="First page of the CV" loading="lazy" /> : <span class="ph"><Icon name="doc" size={40} /><span class="mono">CV preview</span></span>}
       </a>
       <div class="copy">
         {section.label && <div class="eyebrow">{prefix}{section.label}</div>}
@@ -25,8 +26,8 @@ const prefix = index ? `${String(index).padStart(2, '0')} // ` : '// ';
         <p class="muted text">{cv.text}</p>
         {hasPdf ? (
           <div class="actions">
-            <a href={cv.pdf} download class="btn btn-primary cut"><Icon name="download" size={18} />{cv.downloadLabel}</a>
-            <a href={cv.pdf} target="_blank" rel="noopener" class="btn cut"><Icon name="expand" size={18} />{cv.viewLabel}</a>
+            <a href={url(cv.pdf)} download class="btn btn-primary cut"><Icon name="download" size={18} />{cv.downloadLabel}</a>
+            <a href={url(cv.pdf)} target="_blank" rel="noopener" class="btn cut"><Icon name="expand" size={18} />{cv.viewLabel}</a>
           </div>
         ) : (
           <p class="mono warn">DEV ONLY: add your PDF at public{cv.pdf} (and a page-1 image at public{cv.preview}). This section stays hidden on the live site until then.</p>

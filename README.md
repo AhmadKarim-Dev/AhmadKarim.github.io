@@ -1,6 +1,22 @@
-# ahmadkarim.github.io
+# AhmadKarim.github.io
 
 Portfolio site built with [Astro](https://astro.build) and published to GitHub Pages by a GitHub Action on every push to `main`.
+
+Live at **https://ahmadkarim-dev.github.io/AhmadKarim.github.io/**
+
+## The site's address
+
+The address is set in one place, at the top of `astro.config.mjs`:
+
+```js
+const SITE = 'https://ahmadkarim-dev.github.io';
+const BASE = '/AhmadKarim.github.io';   // the repo name, because this is a project site
+```
+
+Everywhere else (config, content, Markdown), write links and file paths from the site root, like `/systems/my-system/` or `/media/clip.mp4`. The build adds `BASE` for you, so nothing else changes if the address does.
+
+- Rename the repo to `ahmadkarim-dev.github.io` and the site moves to https://ahmadkarim-dev.github.io/. Then set `BASE = '/'`.
+- Custom domain: set `SITE` to it and `BASE = '/'`.
 
 ## One-time setup
 
@@ -50,7 +66,7 @@ On GitHub: repository **Settings → Pages → Source: GitHub Actions**.
 ## Run it locally
 
 ```powershell
-npm run dev       # http://localhost:4321 , reloads on every save, drafts visible with a DRAFT badge
+npm run dev       # http://localhost:4321/AhmadKarim.github.io/ , reloads on every save, drafts visible with a DRAFT badge
 ```
 
 Stop it with `Ctrl+C`.
@@ -150,4 +166,4 @@ Home sections are listed in `home.sections`: reorder them, rename labels and tit
 
 ## Publishing
 
-Fill in the `[PLACEHOLDERS]` in `src/site.config.ts` first, then push to `main`. The **Actions** tab on GitHub shows the build, and the site updates at https://ahmadkarim.github.io in a minute or two. If the build fails, the log names the file and field to fix.
+Fill in the `[PLACEHOLDERS]` in `src/site.config.ts` first, then push to `main`. The **Actions** tab on GitHub shows the build, and the site updates at https://ahmadkarim-dev.github.io/AhmadKarim.github.io/ in a minute or two. If the build fails, the log names the file and field to fix.

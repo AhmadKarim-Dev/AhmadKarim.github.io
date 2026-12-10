@@ -7,6 +7,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../site.config';
+import { url } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -18,7 +19,7 @@ interface Props {
 const { title, description = site.description, image, type = 'website', active } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.hero.eyebrow}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
+const ogImage = image ? new URL(url(image), Astro.site).toString() : undefined;
 const themeVars = `--accent:${site.theme.accent};--highlight:${site.theme.highlight};`;
 ---
 <!doctype html>
@@ -30,7 +31,7 @@ const themeVars = `--accent:${site.theme.accent};--highlight:${site.theme.highli
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0B0D12" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -38,7 +39,7 @@ const themeVars = `--accent:${site.theme.accent};--highlight:${site.theme.highli
     <meta property="og:site_name" content={site.name} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
-    {site.features.rss && <link rel="alternate" type="application/rss+xml" title={`${site.name} · Articles`} href="/rss.xml" />}
+    {site.features.rss && <link rel="alternate" type="application/rss+xml" title={`${site.name} · Articles`} href={url('/rss.xml')} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

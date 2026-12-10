@@ -2,13 +2,14 @@
 import { site, type HomeSection } from '../../site.config';
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
 interface Props { section: HomeSection; index?: number }
 const { section, index } = Astro.props;
 const c = site.contact;
 const tel = (v: string) => 'tel:' + v.replace(/[^\d+]/g, '');
 const items = [
-  { key: 'Discord', icon: 'chat', value: c.discord.value, href: c.discord.url, external: true },
-  { key: 'LinkedIn', icon: 'briefcase', value: c.linkedin.value, href: c.linkedin.url, external: true },
+  { key: 'Discord', icon: 'chat', value: c.discord.value, href: url(c.discord.url), external: true },
+  { key: 'LinkedIn', icon: 'briefcase', value: c.linkedin.value, href: url(c.linkedin.url), external: true },
   { key: 'Email', icon: 'mail', value: c.email.value, href: c.email.value ? `mailto:${c.email.value}` : '', external: false },
   { key: 'Phone', icon: 'phone', value: c.phone.value, href: c.phone.value ? tel(c.phone.value) : '', external: false },
 ].filter((i) => i.value) as { key: string; icon: 'chat' | 'briefcase' | 'mail' | 'phone'; value: string; href: string; external: boolean }[];
