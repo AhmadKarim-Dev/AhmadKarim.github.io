@@ -1,0 +1,51 @@
+---
+/**
+ * Filter buttons for any list of [data-filter-item] elements inside the same [data-filter-scope].
+ * `attr` is the data attribute to match (e.g. "tags" → data-tags, "kind" → data-kind).
+ * Several bars in one scope combine (all must match).
+ */
+import { site } from '../site.config';
+interface Props {
+  attr: string;
+  options: { id: string; label: string }[];
+  allLabel?: string;
+  label: string;
+}
+const { attr, options, allLabel = 'All', label } = Astro.props;
+---
+{site.features.filters && options.length > 1 && (
+  <div class="filters" role="group" aria-label={label} data-filter-bar data-attr={attr}>
+    <button type="button" class="filter-btn" data-value="" aria-pressed="true">{allLabel}</button>
+    {options.map((o) => (
+      <button type="button" class="filter-btn" data-value={o.id} aria-pressed="false">{o.label}</button>
+    ))}
+  </div>
+)}
+
+<script>
+  function apply(scope: Element) {
+    const bars = [...scope.querySelectorAll<HTMLElement>('[data-filter-bar]')];
+    const active = bars.map((b) => ({
+      attr: b.dataset.attr!,
+      value: b.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.value ?? '',
+    }));
+    const items = scope.querySelectorAll<HTMLElement>('[data-filter-item]');
+    let shown = 0;
+    items.forEach((el) => {
+      const ok = active.every(({ attr, value }) => !value || (el.dataset[attr] ?? '').split(' ').includes(value));
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    const empty = scope.querySelector<HTMLElement>('[data-filter-empty]');
+    if (empty) empty.hidden = shown > 0;
+  }
+  document.querySelectorAll<HTMLElement>('[data-filter-bar]').forEach((bar) => {
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-value]');
+      if (!btn) return;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const scope = bar.closest('[data-filter-scope]');
+      if (scope) apply(scope);
+    });
+  });
+</script>

@@ -1,0 +1,60 @@
+---
+/**
+ * Lightweight YouTube embed: shows the thumbnail and loads the real player only on click
+ * (faster pages, no YouTube cookies until the visitor plays).
+ */
+import Icon from './Icon.astro';
+import { youtubeThumb } from '../lib/content';
+
+interface Props {
+  id?: string;
+  title: string;
+  thumbnail?: string;
+  badge?: string;
+  size?: 'lg' | 'md' | 'sm';
+}
+const { id, title, thumbnail, badge, size = 'lg' } = Astro.props;
+const thumb = thumbnail || (id ? youtubeThumb(id) : '');
+---
+<div class:list={['yt', size]} data-yt-id={id || undefined} data-yt-title={title}>
+  {thumb ? <img src={thumb} alt="" loading="lazy" decoding="async" /> : <div class="ph mono">Video coming soon</div>}
+  {id && (
+    <button type="button" class="play" aria-label={`Play video: ${title}`}>
+      <Icon name="play" size={size === 'sm' ? 22 : 30} />
+    </button>
+  )}
+  {badge && <span class="badge-reel mono">{badge}</span>}
+</div>
+
+<style>
+  .yt { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #161a24; overflow: hidden; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; }
+  .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #7f8699; font-size: 13px; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--text);
+    background: rgba(11, 13, 18, 0.7); color: var(--text);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .play:hover { transform: translate(-50%, -50%) scale(1.06); border-color: var(--accent); color: var(--accent); }
+  .sm .play { width: 52px; height: 52px; }
+  .badge-reel { position: absolute; top: 12px; left: 12px; font-size: 12px; padding: 4px 8px; background: var(--highlight); color: var(--on-accent); font-weight: 500; }
+</style>
+
+<script>
+  function mount(root: HTMLElement) {
+    const id = root.dataset.ytId;
+    if (!id) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    iframe.title = root.dataset.ytTitle || 'Video';
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    root.replaceChildren(iframe);
+  }
+  document.querySelectorAll<HTMLElement>('.yt[data-yt-id]').forEach((root) => {
+    root.querySelector('button.play')?.addEventListener('click', () => mount(root));
+  });
+</script>

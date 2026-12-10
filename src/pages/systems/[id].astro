@@ -1,0 +1,122 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HudFrame from '../../components/HudFrame.astro';
+import YouTube from '../../components/YouTube.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import ProseEnhance from '../../components/ProseEnhance.astro';
+import { getSystems, resolveArticles, youtubeThumb, getCustomComponent, type System } from '../../lib/content';
+import { TAGS, SOURCE } from '../../taxonomy';
+
+export async function getStaticPaths() {
+  const systems = await getSystems();
+  return systems.map((system, i) => ({
+    params: { id: system.id },
+    props: { system, prev: systems[i - 1], next: systems[i + 1] },
+  }));
+}
+
+interface Props { system: System; prev?: System; next?: System }
+const { system, prev, next } = Astro.props;
+const d = system.data;
+const { Content } = await render(system);
+const related = await resolveArticles(d.related);
+const src = SOURCE[d.source];
+const glance = [...d.glance, { label: 'Source', value: src.label }];
+const CustomHero = getCustomComponent(d.customHero);
+const image = d.video.thumbnail || (d.video.youtubeId ? youtubeThumb(d.video.youtubeId) : undefined);
+const clips = d.clips.filter((c) => c.youtubeId || import.meta.env.DEV);
+---
+<Base title={d.title} description={d.summary} image={image} active="Systems">
+  <div class="container head">
+    <div class="mono crumb"><a href="/systems/">Systems</a> / {d.title}</div>
+    <div class="title-row">
+      <h1>{d.title}</h1>
+      <div class="tags">
+        {d.tags.map((t) => <a class="tag" href={`/tags/${t}/`}>{TAGS[t]}</a>)}
+        <span class:list={['tag', { solid: src.solid }]}>{src.label}</span>
+        {d.draft && <span class="tag draft">Draft</span>}
+      </div>
+    </div>
+    <p class="summary">{d.summary}</p>
+  </div>
+
+  {CustomHero && <CustomHero system={system} />}
+
+  <section class="container video">
+    <HudFrame><YouTube id={d.video.youtubeId} title={d.title} thumbnail={d.video.thumbnail} /></HudFrame>
+  </section>
+
+  <section class="container layout">
+    <div class="main">
+      <div class="prose system-body"><Content /></div>
+      {clips.length > 0 && (
+        <div class="clips">
+          <div class="eyebrow">// Clips</div>
+          <div class="clip-grid">
+            {clips.map((c) => (
+              <figure>
+                <YouTube id={c.youtubeId} title={c.caption} size="sm" />
+                <figcaption>{c.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+
+    <aside class="glance card cut">
+      <div class="disp gt">At a glance</div>
+      <dl>
+        {glance.map((g) => (
+          <div class="g-row"><dt class="mono">{g.label}</dt><dd>{g.value}</dd></div>
+        ))}
+      </dl>
+      {d.repo && <a href={d.repo} class="btn btn-primary cut wide" target="_blank" rel="noopener">View source</a>}
+      {related.length > 0 && (
+        <div class="rel">
+          <div class="mono k">Related articles</div>
+          {related.map((a) => <a href={`/articles/${a.id}/`}>{a.data.title} →</a>)}
+        </div>
+      )}
+    </aside>
+  </section>
+
+  <PrevNext
+    prev={prev && { href: `/systems/${prev.id}/`, title: prev.data.title }}
+    next={next && { href: `/systems/${next.id}/`, title: next.data.title }}
+    prevLabel="Previous system"
+    nextLabel="Next system"
+  />
+  <ProseEnhance />
+</Base>
+
+<style>
+  .head { padding-top: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .crumb { font-size: 13px; color: var(--dim); text-transform: uppercase; }
+  .crumb a { color: var(--dim); }
+  .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  h1 { font-size: clamp(38px, 5vw, 56px); line-height: 1.05; font-weight: 700; flex: 1 1 560px; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .tag.draft { background: var(--highlight); color: var(--on-accent); border-color: transparent; }
+  .summary { font-size: 19px; color: var(--muted); max-width: 760px; }
+  .video { padding-top: 36px; }
+  .layout { padding-top: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+  .clips { display: flex; flex-direction: column; gap: 16px; }
+  .clip-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  figure { flex: 1 1 220px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { font-size: 14px; color: var(--muted); }
+  .glance { flex: 1 1 300px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+  .gt { font-size: 20px; font-weight: 600; }
+  dl { margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+  .g-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .g-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  dt { font-size: 12px; color: var(--dim); text-transform: uppercase; }
+  dd { margin: 0; text-align: right; }
+  .wide { justify-content: center; }
+  .rel { display: flex; flex-direction: column; gap: 10px; }
+  .rel .k { font-size: 12px; color: var(--dim); text-transform: uppercase; }
+  .rel a { font-size: 15px; font-weight: 500; line-height: 1.4; }
+</style>

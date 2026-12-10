@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found">
+  <section class="container nf">
+    <div class="eyebrow">// ERROR 404</div>
+    <h1>Respawn point not found.</h1>
+    <p class="muted">This page doesn't exist, or it moved.</p>
+    <a href="/" class="btn btn-primary cut">Back to home</a>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-block: 120px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; }
+  p { font-size: 18px; }
+</style>

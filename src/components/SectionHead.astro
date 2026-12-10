@@ -1,0 +1,20 @@
+---
+interface Props {
+  label?: string;
+  index?: number;
+  title?: string;
+  as?: 'h1' | 'h2';
+  moreHref?: string;
+  moreLabel?: string;
+}
+const { label, index, title, as: Tag = 'h2', moreHref, moreLabel } = Astro.props;
+const prefix = index ? `${String(index).padStart(2, '0')} // ` : '// ';
+---
+<div class="section-head">
+  <div>
+    {label && <div class="eyebrow">{prefix}{label}</div>}
+    {title && <Tag>{title}</Tag>}
+  </div>
+  <slot />
+  {moreHref && <a class="more" href={moreHref}>{moreLabel} →</a>}
+</div>

@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+---
+<footer class="site-footer">
+  <div class="container mono row">
+    <span>{site.footer.copyright}</span>
+    <span>
+      {site.features.rss && <a href="/rss.xml">RSS</a>}
+      {site.features.rss && ' · '}
+      {site.footer.tag}
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid #222734; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px; font-size: 12px; color: var(--dim); }
+  a { color: var(--dim); }
+  a:hover { color: var(--accent); }
+</style>

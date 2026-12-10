@@ -1,0 +1,31 @@
+---
+import type { HomeSection } from '../../site.config';
+import { getArticles } from '../../lib/content';
+import { KINDS } from '../../taxonomy';
+import SectionHead from '../SectionHead.astro';
+import ArticleRow from '../ArticleRow.astro';
+import FilterBar from '../FilterBar.astro';
+interface Props { section: HomeSection; index?: number }
+const { section, index } = Astro.props;
+const all = await getArticles();
+const articles = section.limit ? all.slice(0, section.limit) : all;
+const kinds = [...new Set(articles.map((a) => a.data.kind))].map((k) => ({ id: k, label: KINDS[k].label }));
+---
+{articles.length > 0 && (
+  <section id="articles" class="container section" data-filter-scope>
+    <SectionHead label={section.label} index={index} title={section.title}>
+      <FilterBar attr="kind" options={kinds} label="Filter articles by type" />
+    </SectionHead>
+    <div class="list">
+      {articles.map((a) => <ArticleRow article={a} />)}
+      <p class="empty" data-filter-empty hidden>Nothing of this type yet.</p>
+    </div>
+    {all.length > articles.length && <p class="all"><a href="/articles/">All articles →</a></p>}
+  </section>
+)}
+
+<style>
+  .list { border-top: 1px solid var(--border); }
+  .all { margin-top: 24px; }
+  .all a { color: var(--accent); font-weight: 600; }
+</style>

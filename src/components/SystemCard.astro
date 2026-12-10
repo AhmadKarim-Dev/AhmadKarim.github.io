@@ -1,0 +1,55 @@
+---
+import type { System } from '../lib/content';
+import { youtubeThumb } from '../lib/content';
+import { TAGS, SOURCE } from '../taxonomy';
+import { site } from '../site.config';
+
+interface Props { system: System }
+const { system } = Astro.props;
+const d = system.data;
+const thumb = d.video.thumbnail || (d.video.youtubeId ? youtubeThumb(d.video.youtubeId) : '');
+const src = SOURCE[d.source];
+const preview = site.features.hoverPreviews && d.preview ? d.preview : '';
+---
+<a href={`/systems/${system.id}/`} class="sys card cut" data-filter-item data-tags={d.tags.join(' ')}>
+  <div class="media">
+    {thumb ? <img src={thumb} alt="" loading="lazy" decoding="async" /> : <div class="ph">Preview coming soon</div>}
+    {preview && <video class="loop" src={preview} muted loop playsinline preload="none" aria-hidden="true"></video>}
+    <span class:list={['badge', { solid: src.solid }]}>{src.label}</span>
+    {d.draft && <span class="badge draft">Draft</span>}
+  </div>
+  <div class="body">
+    <div class="mono tags">{d.tags.map((t) => `[ ${TAGS[t]} ]`).join(' ')}</div>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+  </div>
+</a>
+
+<style>
+  .sys { display: flex; flex-direction: column; transition: border-color 0.15s, transform 0.15s; }
+  .sys:hover { color: var(--text); border-color: var(--accent); transform: translateY(-3px); }
+  .media { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
+  .media img, .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .loop { opacity: 0; transition: opacity 0.2s; }
+  .sys:hover .loop, .sys:focus-visible .loop { opacity: 1; }
+  .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #7f8699; font-size: 13px; font-family: var(--font-mono); }
+  .badge { position: absolute; top: 10px; right: 10px; }
+  .badge.draft { right: auto; left: 10px; background: var(--highlight); color: var(--on-accent); border-color: transparent; }
+  .body { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .tags { font-size: 12px; color: var(--accent); text-transform: uppercase; }
+  h3 { font-size: 24px; line-height: 1.2; font-weight: 600; }
+  p { color: var(--muted); font-size: 15px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.sys').forEach((card) => {
+    const v = card.querySelector<HTMLVideoElement>('video.loop');
+    if (!v) return;
+    const play = () => { v.play().catch(() => {}); };
+    const stop = () => { v.pause(); v.currentTime = 0; };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('focus', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('blur', stop);
+  });
+</script>

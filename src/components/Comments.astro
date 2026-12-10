@@ -1,0 +1,31 @@
+---
+/** GitHub Discussions comments (giscus). Off unless features.comments.enabled and all ids are set. */
+import { site } from '../site.config';
+const c = site.features.comments;
+const ready = c.enabled && c.repo && c.repoId && c.category && c.categoryId;
+---
+{ready && (
+  <section class="comments" aria-label="Comments">
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={c.repo}
+      data-repo-id={c.repoId}
+      data-category={c.category}
+      data-category-id={c.categoryId}
+      data-mapping="pathname"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="dark_dimmed"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}
+
+<style>
+  .comments { margin-top: 56px; }
+</style>

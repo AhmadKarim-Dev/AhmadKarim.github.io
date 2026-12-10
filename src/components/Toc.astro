@@ -1,0 +1,40 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[] }
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 1 && (
+  <nav class="toc" aria-label="On this page" data-toc>
+    <div class="mono k">On this page</div>
+    {items.map((h) => (
+      <a href={`#${h.slug}`} class:list={{ sub: h.depth === 3 }} data-toc-link={h.slug}>{h.text}</a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .toc { display: flex; flex-direction: column; gap: 10px; border-left: 1px solid var(--border); padding-left: 20px; }
+  .k { font-size: 12px; color: var(--dim); text-transform: uppercase; margin-bottom: 2px; }
+  a { font-size: 15px; color: var(--muted); line-height: 1.4; }
+  a.sub { padding-left: 14px; font-size: 14px; }
+  a.on, a:hover { color: var(--accent); }
+</style>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  if (links.length) {
+    const map = new Map([...links].map((a) => [a.dataset.tocLink!, a]));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            links.forEach((l) => l.classList.remove('on'));
+            map.get(e.target.id)?.classList.add('on');
+          }
+        }
+      },
+      { rootMargin: '0px 0px -70% 0px' },
+    );
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  }
+</script>

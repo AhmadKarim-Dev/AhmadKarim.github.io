@@ -1,0 +1,30 @@
+---
+import { site } from '../site.config';
+interface Props { active?: string }
+const { active } = Astro.props;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${site.name}, home`}>
+      <span class="logo disp cut">{site.initials}</span>
+      <span class="name disp">{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      {site.nav.map((item) => (
+        <a href={item.href} aria-current={active === item.label ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid #222734; background: var(--bg); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px; --cut: 10px; }
+  .name { font-weight: 600; font-size: 18px; letter-spacing: 0.02em; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; }
+  nav a { padding-block: 10px; }
+  nav a[aria-current='page'] { color: var(--accent); }
+  @media (max-width: 640px) { nav { gap: 0 18px; font-size: 14px; } nav a { padding-block: 6px; } }
+</style>

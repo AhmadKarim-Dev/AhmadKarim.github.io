@@ -1,0 +1,45 @@
+---
+import { site, type HomeSection } from '../../site.config';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+interface Props { section: HomeSection; index?: number }
+const { section, index } = Astro.props;
+const c = site.contact;
+const tel = (v: string) => 'tel:' + v.replace(/[^\d+]/g, '');
+const items = [
+  { key: 'Discord', icon: 'chat', value: c.discord.value, href: c.discord.url, external: true },
+  { key: 'LinkedIn', icon: 'briefcase', value: c.linkedin.value, href: c.linkedin.url, external: true },
+  { key: 'Email', icon: 'mail', value: c.email.value, href: c.email.value ? `mailto:${c.email.value}` : '', external: false },
+  { key: 'Phone', icon: 'phone', value: c.phone.value, href: c.phone.value ? tel(c.phone.value) : '', external: false },
+].filter((i) => i.value) as { key: string; icon: 'chat' | 'briefcase' | 'mail' | 'phone'; value: string; href: string; external: boolean }[];
+---
+<section id="contact" class="container section contact">
+  <SectionHead label={section.label} index={index} title={section.title} />
+  <div class="tiles">
+    {items.map((i) => {
+      const Tag = i.href ? 'a' : 'div';
+      return (
+        <Tag href={i.href || undefined} class="tile card cut" target={i.external && i.href ? '_blank' : undefined} rel={i.external && i.href ? 'noopener' : undefined}>
+          <Icon name={i.icon} size={24} class="ico" />
+          <div class="txt">
+            <div class="mono k">{i.key}</div>
+            <div class="v">{i.value}</div>
+          </div>
+        </Tag>
+      );
+    })}
+  </div>
+  {c.freelanceLine && <p class="free">{c.freelanceLine}</p>}
+</section>
+
+<style>
+  .contact { padding-bottom: 96px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 16px; }
+  .tile { flex: 1 1 240px; min-width: 0; padding: 22px; display: flex; align-items: center; gap: 14px; }
+  a.tile:hover { color: var(--text); border-color: var(--accent); }
+  .tile :global(.ico) { color: var(--accent); flex: 0 0 24px; }
+  .txt { min-width: 0; }
+  .k { font-size: 12px; color: var(--dim); text-transform: uppercase; }
+  .v { font-weight: 600; overflow-wrap: anywhere; }
+  .free { margin-top: 32px; color: var(--muted); }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import SystemCard from '../../components/SystemCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { getSystems } from '../../lib/content';
+import { TAGS } from '../../taxonomy';
+import { site } from '../../site.config';
+
+const p = site.pages.systems;
+const systems = await getSystems();
+const tagIds = [...new Set(systems.flatMap((s) => s.data.tags))];
+const options = tagIds.map((id) => ({ id, label: TAGS[id] }));
+---
+<Base title={p.title} description={p.intro} active="Systems">
+  <section class="container section top" data-filter-scope>
+    <SectionHead label={p.label} title={p.title} as="h1" />
+    <p class="intro muted">{p.intro}</p>
+    <div class="bar"><FilterBar attr="tags" options={options} label="Filter systems by area" /></div>
+    {systems.length ? (
+      <div class="grid-cards">
+        {systems.map((s) => <SystemCard system={s} />)}
+      </div>
+    ) : <p class="empty">Nothing here yet.</p>}
+    <p class="empty" data-filter-empty hidden>No systems with this tag yet.</p>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: 56px; padding-bottom: 96px; }
+  .intro { font-size: 18px; margin-top: -12px; margin-bottom: 28px; max-width: 760px; }
+  .bar { margin-bottom: 28px; }
+</style>

@@ -1,0 +1,88 @@
+---
+/** Code-block header + copy button, and Mermaid diagrams. Each part follows its feature toggle. */
+import { site } from '../site.config';
+interface Props { mermaid?: boolean }
+const { mermaid = false } = Astro.props;
+const copy = site.features.codeCopy;
+const useMermaid = site.features.mermaid && mermaid;
+---
+<div hidden data-prose-enhance data-copy={copy ? '1' : '0'} data-mermaid={useMermaid ? '1' : '0'}></div>
+
+<script>
+  const cfg = document.querySelector<HTMLElement>('[data-prose-enhance]');
+
+  // Code blocks: language label + optional copy button
+  const copy = cfg?.dataset.copy === '1';
+  document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code').forEach((pre) => {
+    const frame = document.createElement('div');
+    frame.className = 'code-frame';
+    const bar = document.createElement('div');
+    bar.className = 'code-bar';
+    const lang = document.createElement('span');
+    lang.textContent = pre.dataset.language || 'code';
+    bar.append(lang);
+    if (copy) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          btn.textContent = 'Copied';
+        } catch {
+          btn.textContent = 'Press Ctrl+C';
+        }
+        setTimeout(() => (btn.textContent = 'Copy'), 1600);
+      });
+      bar.append(btn);
+    }
+    pre.replaceWith(frame);
+    frame.append(bar, pre);
+  });
+
+  // Mermaid: loaded only on pages that have a diagram
+  async function drawMermaid() {
+    const codes = document.querySelectorAll<HTMLElement>('.prose pre > code.language-mermaid');
+    if (!codes.length) return;
+    const { default: mermaid } = await import('mermaid');
+    const css = getComputedStyle(document.documentElement);
+    const accent = css.getPropertyValue('--accent').trim() || '#5CE1E6';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        darkMode: true,
+        background: '#12151D',
+        primaryColor: '#191D28',
+        primaryTextColor: '#E8EAF0',
+        primaryBorderColor: accent,
+        lineColor: '#A3AABB',
+        secondaryColor: '#12151D',
+        tertiaryColor: '#0F1218',
+        actorBkg: '#191D28',
+        actorBorder: accent,
+        actorTextColor: '#E8EAF0',
+        actorLineColor: '#3A4152',
+        signalColor: '#C9CEDA',
+        signalTextColor: '#C9CEDA',
+        noteBkgColor: '#191D28',
+        noteTextColor: '#E8EAF0',
+        fontFamily: 'Inter, system-ui, sans-serif',
+      },
+    });
+    const targets: HTMLElement[] = [];
+    codes.forEach((code) => {
+      const frame = document.createElement('div');
+      frame.className = 'mermaid-frame';
+      const target = document.createElement('div');
+      target.className = 'mermaid';
+      target.textContent = code.textContent ?? '';
+      frame.append(target);
+      code.parentElement!.replaceWith(frame);
+      targets.push(target);
+    });
+    await mermaid.run({ nodes: targets });
+  }
+  if (cfg?.dataset.mermaid === '1') drawMermaid();
+</script>

@@ -1,0 +1,19 @@
+---
+/** For .mdx articles: <Callout>Text</Callout>. In plain .md, a > blockquote gets the same look. */
+import Icon from './Icon.astro';
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<div class="callout cut">
+  <Icon name="info" size={22} class="ico" />
+  <div>
+    {title && <strong>{title} </strong>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .callout { background: var(--surface); border: 1px solid var(--border); padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start; color: var(--text); font-size: 17px; }
+  .callout :global(.ico) { flex: 0 0 22px; margin-top: 4px; color: var(--accent); }
+  .callout :global(p) { margin: 0; }
+</style>

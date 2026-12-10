@@ -1,0 +1,38 @@
+---
+import { site, type HomeSection } from '../../site.config';
+import SectionHead from '../SectionHead.astro';
+interface Props { section: HomeSection; index?: number }
+const { section, index } = Astro.props;
+const st = site.studios;
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+{st.items.length > 0 && (
+  <section id="studios" class="container section">
+    <SectionHead label={section.label} index={index} title={section.title} />
+    <div class="grid-cards">
+      {st.items.map((s) => {
+        const Tag = s.url ? 'a' : 'div';
+        return (
+          <Tag href={s.url || undefined} class="studio card cut" target={s.url ? '_blank' : undefined} rel={s.url ? 'noopener' : undefined}>
+            {s.logo ? <img src={s.logo} alt="" class="logo" loading="lazy" /> : <span class="logo initials disp" aria-hidden="true">{initials(s.name)}</span>}
+            <div>
+              <div class="disp name">{s.name}</div>
+              <div class="role">{s.role}</div>
+            </div>
+          </Tag>
+        );
+      })}
+    </div>
+    {st.genres.length > 0 && <p class="mono genres">{st.genresLabel} {st.genres.join(' · ')}</p>}
+  </section>
+)}
+
+<style>
+  .studio { padding: 24px; display: flex; align-items: center; gap: 18px; }
+  a.studio:hover { color: var(--text); border-color: var(--accent); }
+  .logo { flex: 0 0 64px; width: 64px; height: 64px; object-fit: contain; background: #1c2130; }
+  .initials { display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; font-size: 22px; }
+  .name { font-size: 21px; font-weight: 600; }
+  .role { color: var(--muted); font-size: 15px; }
+  .genres { margin-top: 32px; font-size: 13px; color: var(--dim); }
+</style>

@@ -1,0 +1,19 @@
+---
+/** Bracket corners around big media. Off with features.hudCorners. */
+import { site } from '../site.config';
+const on = site.features.hudCorners;
+---
+<div class:list={['hud', { on }]}>
+  {on && <span class="c tl" aria-hidden="true"></span><span class="c tr" aria-hidden="true"></span><span class="c bl" aria-hidden="true"></span><span class="c br" aria-hidden="true"></span>}
+  <slot />
+</div>
+
+<style>
+  .hud { position: relative; }
+  .hud.on { padding: 14px; }
+  .c { position: absolute; width: 28px; height: 28px; border: 0 solid var(--accent); pointer-events: none; }
+  .tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+</style>

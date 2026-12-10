@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { getArticles } from '../../lib/content';
+import { KINDS, TAGS } from '../../taxonomy';
+import { site } from '../../site.config';
+
+const p = site.pages.articles;
+const articles = await getArticles();
+const kinds = [...new Set(articles.map((a) => a.data.kind))].map((k) => ({ id: k, label: KINDS[k].label }));
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].map((t) => ({ id: t, label: TAGS[t] }));
+---
+<Base title={p.title} description={p.intro} active="Articles">
+  <section class="container section top" data-filter-scope>
+    <SectionHead label={p.label} title={p.title} as="h1" />
+    <p class="intro muted">{p.intro}</p>
+    <div class="bars">
+      <FilterBar attr="kind" options={kinds} label="Filter by type" allLabel="All types" />
+      <FilterBar attr="tags" options={tags} label="Filter by area" allLabel="All areas" />
+    </div>
+    {articles.length ? (
+      <div class="list">{articles.map((a) => <ArticleRow article={a} />)}</div>
+    ) : <p class="empty">Nothing here yet.</p>}
+    <p class="empty" data-filter-empty hidden>No articles match these filters yet.</p>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: 56px; padding-bottom: 96px; }
+  .intro { font-size: 18px; margin-top: -12px; margin-bottom: 28px; max-width: 760px; }
+  .bars { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .list { border-top: 1px solid var(--border); }
+</style>

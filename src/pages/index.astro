@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import Hero from '../components/home/Hero.astro';
+import Skills from '../components/home/Skills.astro';
+import Systems from '../components/home/Systems.astro';
+import Articles from '../components/home/Articles.astro';
+import Studios from '../components/home/Studios.astro';
+import Cv from '../components/home/Cv.astro';
+import Contact from '../components/home/Contact.astro';
+
+// Section id → component. Order, labels and on/off come from site.config.ts.
+const components = { hero: Hero, skills: Skills, systems: Systems, articles: Articles, studios: Studios, cv: Cv, contact: Contact };
+
+let n = 0;
+const sections = site.home.sections
+  .filter((s) => s.enabled)
+  .map((s) => ({ section: s, Component: components[s.id], index: 'numbered' in s && s.numbered ? ++n : undefined }));
+---
+<Base>
+  {sections.map(({ section, Component, index }) => <Component section={section} index={index} />)}
+</Base>
