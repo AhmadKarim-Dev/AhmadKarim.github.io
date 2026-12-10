@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 import { site } from '../site.config';
 
 export type System = CollectionEntry<'systems'>;
@@ -54,4 +56,14 @@ export function getCustomComponent(name?: string): any {
     return null;
   }
   return customComponents[key].default;
+}
+
+/** True when a file exists in public/ (paths written from the site root, e.g. "/cv/file.pdf"). */
+export function inPublic(p?: string): boolean {
+  return !!p && fs.existsSync(path.join(process.cwd(), 'public', p));
+}
+
+/** The CV section shows on the live site only once the PDF exists; while developing it always shows (with a reminder). */
+export function cvVisible(): boolean {
+  return inPublic(site.cv.pdf) || import.meta.env.DEV;
 }

@@ -85,9 +85,9 @@ export const site = {
   studios: {
     items: [
       // logo: a file in public/studios/ (png/svg/webp). Empty = initials box.
-      { name: 'Kiagu Studio', role: 'Programming Lead', logo: '', url: '' },
-      { name: 'REKT Studios', role: 'Senior Gameplay Programmer', logo: '', url: '' },
-      { name: 'Saguni Studio', role: 'Lead Developer', logo: '', url: '' },
+      { name: 'Kiagu Studios', role: 'Programming Lead', logo: '', url: 'https://www.kiagu.com/' },
+      { name: 'REKT Games', role: 'Senior Gameplay Programmer', logo: '', url: 'https://rektgames.io/' },
+      { name: 'Wicked Studio', role: 'Gameplay Programmer', logo: '', url: '' },
     ],
     genresLabel: 'GENRES >',
     genres: ['roguelike', 'battle royale', 'F1 racing', 'anime action RPG'],
@@ -107,10 +107,10 @@ export const site = {
   // ── Home: contact ──────────────────────────────────────────
   contact: {
     // url: where clicking goes. value: what is shown. Empty value hides the card.
-    discord: { value: '[DISCORD HANDLE]', url: '' }, // e.g. https://discord.com/users/<your user id>
-    linkedin: { value: '[LINKEDIN NAME]', url: '' }, // e.g. https://www.linkedin.com/in/<you>
-    email: { value: '[EMAIL]' },
-    phone: { value: '[PHONE]' }, // e.g. +961 …
+    discord: { value: '[DISCORD HANDLE]', url: 'https://discord.com/users/ahmad.ak' }, // e.g. https://discord.com/users/ahmad.ak
+    linkedin: { value: '[LINKEDIN NAME]', url: 'linkedin.com/in/ahmad-abdelkarim-0a130817b' }, // e.g. https://www.linkedin.com/in/<you>
+    email: { value: 'ahmadak289@gmail.com' },
+    phone: { value: '+96171351466' }, // e.g. +961 …
     freelanceLine: 'Also open to freelance work on gameplay systems, multiplayer and UI.',
   },
 
