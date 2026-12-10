@@ -32,6 +32,10 @@ export const site = {
   description:
     'Ahmad Abdelkarim, Programming Lead. Gameplay systems for multiplayer action games in Unreal Engine 5 and C++: abilities, predicted movement, networking and gameplay UI.',
   language: 'en',
+  /** Picture shown when a link to the site is shared (LinkedIn, Discord, X). 1200×630, in public/.
+   *  Pages with their own picture (a system's video thumbnail, a game's cover) use that instead. */
+  ogImage: '/og.png',
+  ogImageAlt: 'Ahmad Abdelkarim, Programming Lead: gameplay systems designers can bend.',
 
   // ── Theme ──────────────────────────────────────────────────
   theme: {
